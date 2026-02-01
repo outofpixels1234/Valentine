@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Will You Be My Valentine?</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       margin: 0;
@@ -23,7 +24,7 @@
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
       width: 90%;
-      max-width: 400px;
+      max-width: 420px;
     }
 
     h1 {
@@ -66,19 +67,19 @@
       left: 150px;
     }
 
-    .love {
-      font-size: 22px;
-      color: #ff4d6d;
-      animation: pop 0.8s ease infinite alternate;
-    }
-
-    @keyframes pop {
-      from { transform: scale(1); }
-      to { transform: scale(1.2); }
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
     }
   </style>
 </head>
 <body>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
 
   <div class="card" id="card">
     <h1>Hey you 💕</h1>
@@ -91,6 +92,8 @@
   </div>
 
   <script>
+    const music = document.getElementById("bgMusic");
+
     function moveNo() {
       const noBtn = document.getElementById("noBtn");
       const x = Math.random() * 250 - 100;
@@ -99,10 +102,18 @@
     }
 
     function yesClicked() {
+      music.play();
+
       document.getElementById("card").innerHTML = `
-        <h1>YAYYYYY 💘</h1>
-        <p class="love">Best decision ever 😌</p>
-        <p>See you on Valentine’s Day 🥰</p>
+        <h1>LESSSGOOO 💘</h1>
+        <p><strong>You’re officially my Valentine 😌</strong></p>
+        <p>I knew you’d say yes. You had no choice anyway.</p>
+
+        <img src="https://media.tenor.com/2roX3uxz_68AAAAC/happy-dance.gif" alt="Happy Meme">
+
+        <p style="margin-top:15px;">
+          Can’t wait to annoy you forever ❤️
+        </p>
       `;
     }
   </script>
